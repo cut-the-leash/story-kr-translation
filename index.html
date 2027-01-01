@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Kaushan+Script&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1630);--ink:light-dark(#0d1b3e,#eaf1ff);--soft:light-dark(#566283,#9fb0d4);--bub:light-dark(#e3f1ff,#1b2a52);--line:light-dark(#c9dbf2,#2c3d6b);--tape:#1d5be0;--sky:#62c1ff;--sun:#ffd23f;--dark:#0d1b3e;--red:light-dark(#1d5be0,#7cc8ff);--hot:#d9441f}
+:root{color-scheme:light dark;--bg:light-dark(#faf9f7,#18191b);--ink:light-dark(#2b2c30,#dcdbd8);--soft:light-dark(#696a70,#a09f9c);--bub:light-dark(#efedea,#26272a);--me:light-dark(#dfdad1,#3b3933);--line:light-dark(#dcd9d4,#3a3b3e);--tape:#47566b;--sky:#a9b8c6;--sun:#d8c288;--dark:#2b303a;--red:light-dark(#47566b,#a9bacb);--hot:light-dark(#e6d5ce,#4b3a35)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
@@ -30,12 +30,12 @@ button,a.btn{font:inherit;color:inherit;background:none;border:0;cursor:pointer;
 .hero h1{font:400 clamp(34px,10vw,54px)/1.15 "Kaushan Script","Do Hyeon",cursive}.hero p{margin:8px auto 22px}.hero .sub{margin:0 auto 4px;font-weight:600}
 .tape{background:var(--sky);border-radius:14px;padding:14px 14px 0}
 .label{background:#fff;border-radius:8px;padding:12px 14px 16px;color:var(--dark)}
-.label .top{display:flex;align-items:center;gap:12px;border-bottom:2px solid #1d5be0;padding-bottom:8px}
-.label .num{font-size:40px;color:#1d5be0}
+.label .top{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--tape);padding-bottom:8px}
+.label .num{font-size:40px;color:var(--tape)}
 .win{display:flex;justify-content:space-between;align-items:center;background:var(--dark);border-radius:40px;padding:10px 18px;margin:14px auto 0;max-width:300px}
 .reel{width:56px;height:56px;border-radius:50%;border:7px solid var(--sun);background:repeating-conic-gradient(var(--sun) 0 14deg,transparent 0 60deg);-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px);transition:transform .7s}
 .b .reel{transform:rotate(-240deg)}
-.foot{height:22px;width:62%;margin:12px auto 0;background:#3f9fe6;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+.foot{height:22px;width:62%;margin:12px auto 0;background:#8c9dad;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
 .tabs{display:grid;grid-template-columns:1fr 1fr;max-width:592px;margin:auto;padding:0 16px}
 .tabs button{font-size:18px;border-bottom:3px solid var(--line);min-height:56px;color:var(--soft)}
 .tabs [aria-selected=true]{border-color:var(--red);color:var(--ink);font-weight:600}
@@ -79,23 +79,24 @@ button,a.btn{font:inherit;color:inherit;background:none;border:0;cursor:pointer;
 #log{max-width:680px;margin:auto;padding:20px 14px 40px}
 .ep{padding:12px 0 4px}.ep p{margin:0 0 4px;color:var(--soft);font-size:15px}.ep h1{font-size:34px;text-wrap:balance}.ep .jp{font-size:16px}
 .g{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;margin:18px 0}
-.av{width:56px;height:56px;border-radius:12px;background:var(--c,#77728a);color:#fff;display:grid;place-items:center;font:22px/1 "Do Hyeon",sans-serif;overflow:hidden}
+.av{width:56px;height:56px;border-radius:12px;background:color-mix(in oklab,var(--c,#6b6a70) 45%,#5f5f65);color:#fff;display:grid;place-items:center;font:22px/1 "Do Hyeon",sans-serif;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover;background:#fff}
 .nm{font-size:14px;font-weight:600;margin-bottom:4px}
 .bs{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .bu{background:var(--bub);border-radius:4px 18px 18px 18px;padding:9px 14px;max-width:min(100%,520px)}
 .bu+.bu{border-radius:18px}
 .me{grid-template-columns:minmax(0,1fr) 56px}.me .av{order:2}.me .nm{text-align:right}.me .bs{align-items:flex-end}
-.me .bu{background:var(--tape);color:#fff;border-radius:18px 4px 18px 18px;max-width:88%}.me .bu+.bu{border-radius:18px}
+.me .bu{background:var(--me);border-radius:18px 4px 18px 18px;max-width:88%}.me .bu+.bu{border-radius:18px}
 .bu.think,.me .bu.think{background:none;border:1.5px dashed var(--soft);color:var(--ink)}
-.bu.shout,.me .bu.shout{background:var(--hot);color:#fff;font-size:20px;font-weight:600}
+.bu.shout,.me .bu.shout{background:var(--hot);font-size:20px;font-weight:600}
 .jp{display:none;font-size:14px;line-height:1.5;opacity:.75;margin-top:4px;word-break:normal}.orig .jp{display:block}
 .nt{display:block;font-size:13px;opacity:.75;margin-top:4px}
 .narr{text-align:center;max-width:30em;margin:22px auto;text-wrap:balance}
 .place{display:flex;align-items:center;gap:12px;margin:44px 0 24px;font:21px/1.2 "Do Hyeon",sans-serif}.place::after{content:"";flex:1;height:2px;background:var(--ink)}
 .fade{width:64px;height:2px;background:var(--line);margin:40px auto}
-.still{text-align:center;color:var(--soft);font-size:14px;margin:24px 0}
-.flash{background:light-dark(#fff6d2,#2a2a3c);margin:36px -14px;padding:6px 14px}.flash>p{margin:10px 0 0;font-family:"Do Hyeon",sans-serif;font-size:20px}
+.still{text-align:center;color:var(--soft);font-size:14px;margin:24px 0;border:1.5px dashed var(--line);border-radius:12px;padding:14px}
+.pic{display:block;width:100%;height:auto;margin:28px 0;border-radius:12px;background:var(--bub)}
+.flash{--bub:light-dark(#fffefc,#302f2c);background:light-dark(#f2ede1,#211f1b);margin:36px -14px;padding:6px 14px}.flash>p{margin:10px 0 0;font-family:"Do Hyeon",sans-serif;font-size:20px}
 section.chat{border:2px solid var(--line);border-radius:20px;padding:4px 14px;margin:24px 0}
 nav{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:680px;margin:auto;padding:0 14px 48px}nav button{border-top:2px solid var(--ink)}nav button:disabled{opacity:.35;cursor:default}
 </style>
@@ -120,7 +121,7 @@ function render(ep){const log=$('log'),E=LIST.find(x=>x[0]==ep),hd=el('header','
    if(x.k=='flash'){box=el('section','flash');box.append(el('p','','회상'));log.append(box)}else box.append(el('div',x.k,x.t));continue}
   if(x.k=='phone_on'){box=el('section','chat');log.append(box);last='';continue}
   if(x.k=='phone_off'){box=log;last='';continue}
-  if(x.k=='still'||x.k=='movie'){box.append(el('div','still',x.k=='movie'?'영상 재생':'일러스트 '+x.c+'장'));last='';continue}
+  if(x.k=='still'||x.k=='movie'){if(x.a){const i=new Image(x.w,x.h);i.className='pic';i.alt='스틸컷 '+x.id;i.dataset.a=x.a;box.append(i)}else box.append(el('div','still',(x.k=='movie'?'영상 ':'스틸컷 ')+x.id));last='';continue}
   if(x.k=='narr'){box.append(fill(el('div','narr'),x));last='';continue}
   const key=x.s+(x.l||'');
   if(key!=last){const g=el('div','g'+(x.s=='FirstName'?' me':'')),d=el('div');bs=el('div','bs');d.append(el('div','nm',(x.l||(CHARS[x.s]||[x.s])[0])+(x.g?' (추정)':'')),bs);g.append(avatar(x.s),d);box.append(g);last=key}
@@ -166,8 +167,9 @@ $('f').onsubmit=async v=>{v.preventDefault();$('go').disabled=true;$('msg').text
   const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex('c112862073e4ae566ed306848623070e'),iterations:600000},b,256));
   await start(raw);set('key',[...raw])}catch(e){$('msg').textContent=e.name=='OperationError'?'암호가 맞지 않습니다.':'파일을 불러오지 못했습니다. 연결을 확인해 주세요.'}
  $('go').disabled=false};
+async function pics(e){const q=[...document.querySelectorAll('#log .pic')];if(!q.length)return;try{await load('st-'+e)}catch{return}for(const i of q)i.src=window.STILLS?.[i.dataset.a]||''}
 async function open(e){try{await load(e)}catch{location.hash='';return}
- side=e[0];set('side',side);$('home').hidden=$('ico').hidden=true;$('read').hidden=false;$('ttl').textContent=name(e);document.title=name(e)+' '+LIST.find(x=>x[0]==e)[3];render(e);
+ side=e[0];set('side',side);$('home').hidden=$('ico').hidden=true;$('read').hidden=false;$('ttl').textContent=name(e);document.title=name(e)+' '+LIST.find(x=>x[0]==e)[3];render(e);pics(e);
  const i=LIST.findIndex(x=>x[0]==e);for(const [b,j] of [['prev',i-1],['next',i+1]]){const t=LIST[j];$(b).disabled=!t?.[2];$(b).onclick=()=>location.hash=t[0]}
  const p=get('pos-'+e,0);scrollTo(0,p>.97?0:p*(document.documentElement.scrollHeight-innerHeight));cur=e;bar()}
 function bar(){if(!cur)return;const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):1;$('prog').style.width=p*100+'%';return p}

@@ -120,7 +120,7 @@ function home(){const M=META[ch];theme();$('mt').textContent=M.title;$('msub').t
  const l=LIST.filter(e=>chOf(e[0])==ch&&sdOf(e[0])==side);$('side').textContent=side.toUpperCase();$('tape').classList.toggle('b',side=='b');
  $('sideinfo').textContent='1화부터 20화, '+(l.some(e=>e[2])?'번역 완료 '+l.filter(e=>e[2]).length+'화':'번역 준비 중');
  for(const s of 'ab')$('tab-'+s).setAttribute('aria-selected',s==side);
- $('eps').replaceChildren(...l.map(([e,n,ok,ti])=>{const li=el('li'),b=el('button'),p=get('pos-'+e,0);b.disabled=!can([e,n,ok]);const t=el('span','tt',ti);t.append(el('small','',n?'대사 '+n+'줄':'대사 준비 중'));b.append(el('span','num',no(e)),t,ok?el('b','',p>.97?'다 읽음':p>.02?'이어보기 '+Math.round(p*100)+'%':'읽기'):el('small','','번역 전'));b.onclick=()=>location.hash=e;li.append(b);return li}));scrollTo(0,0)}
+ $('eps').replaceChildren(...l.map(([e,n,ok,ti])=>{const li=el('li'),b=el('button'),p=get('pos-'+e,0);b.disabled=!can([e,n,ok]);const t=el('span','tt',ti);if(!n)t.append(el('small','','대사 준비 중'));b.append(el('span','num',no(e)),t,ok?el('b','',p>.97?'다 읽음':p>.02?'이어보기 '+Math.round(p*100)+'%':'읽기'):el('small','','번역 전'));b.onclick=()=>location.hash=e;li.append(b);return li}));scrollTo(0,0)}
 let key;const u8=s=>new TextEncoder().encode(s),hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
 // 암호화된 파일을 받아 이 기기 안에서만 푼다
 async function unlock(n,k){const r=await fetch('data/'+n+'.bin',{cache:'no-cache'});if(!r.ok)throw Error('net');const b=new Uint8Array(await r.arrayBuffer());

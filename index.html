@@ -51,26 +51,6 @@ button,a.btn{font:inherit;color:inherit;background:none;border:0;cursor:pointer;
 <div class="tape" id="tape"><div class="label"><div class="top"><span class="num" id="side">A</span><span id="sideinfo"></span></div><div class="win" aria-hidden="true"><i class="reel"></i><i class="reel"></i></div></div><div class="foot"></div></div></header>
 <div class="tabs" role="tablist"><button role="tab" id="tab-a">A면</button><button role="tab" id="tab-b">B면</button></div>
 <ul id="eps"></ul>
-<p class="more"><button id="toico">아이콘 관리</button></p>
-</main>
-<main id="ico" hidden>
-<style>
-.more{max-width:592px;margin:-24px auto 0;padding:0 16px 48px}.more button,.acts button,.acts label,#crop button{border:2px solid var(--ink);border-radius:8px;padding:0 16px;font-weight:600;min-height:44px}
-.acts label{display:inline-flex;align-items:center;cursor:pointer}.acts input,#pick{position:absolute;width:1px;height:1px;opacity:0}.acts label:focus-within{outline:3px solid var(--red);outline-offset:2px}
-.wrap{max-width:680px;margin:auto;padding:20px 16px 48px}.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.wrap h3{font:24px/1.2 "Do Hyeon",sans-serif;margin:32px 0 12px}.wrap summary{font:24px/1.2 "Do Hyeon",sans-serif;margin-top:32px;min-height:44px;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 8px}
-.grid button{display:grid;justify-items:center;align-content:start;gap:4px;font-size:14px;line-height:1.3;padding:0}.grid .av{width:84px;height:84px;font-size:30px}.grid small{color:var(--soft);font-size:13px}.grid .new .av{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--red)}
-#crop{border:0;border-radius:16px;background:var(--bg);color:var(--ink);padding:20px;width:min(360px,calc(100vw - 24px))}#crop::backdrop{background:#000a}#crop h2{font-size:24px;margin-bottom:12px}
-#cv{display:block;width:100%;aspect-ratio:1;border-radius:16px;background:var(--bub);touch-action:none;cursor:grab}#zoom{width:100%;height:44px;accent-color:var(--red)}
-#crop div{display:flex;flex-wrap:wrap;gap:8px}#crop #ok{background:var(--tape);color:#fff;border-color:var(--tape)}
-</style>
-<div class="bar"><button id="icoback">목록</button><h2>아이콘 관리</h2><button disabled aria-hidden="true" tabindex="-1"></button></div>
-<div class="wrap"><p>캐릭터를 눌러 이미지를 고르세요. 바꾼 아이콘은 이 기기에 바로 저장됩니다. 다른 기기에서도 쓰려면 파일로 내보내세요.</p>
-<div class="acts"><button id="exp">파일로 내보내기</button><label>파일 불러오기<input type="file" id="imp" accept=".json,.bin,application/json"></label></div><p id="icomsg" role="status"></p>
-<h3 id="h0"></h3><div class="grid" id="g0"></div><h3 id="h1"></h3><div class="grid" id="g1"></div><details><summary id="h2"></summary><div class="grid" id="g2"></div></details></div>
-<input type="file" id="pick" accept="image/*" tabindex="-1" aria-label="아이콘 이미지">
-<dialog id="crop"><h2 id="cname"></h2><canvas id="cv" width="320" height="320"></canvas><label for="zoom">확대</label><input type="range" id="zoom" min="1" max="6" step="0.01" value="1"><div><button id="ok">저장</button><button id="again">다른 이미지</button><button id="undo">원래대로</button><button id="no">취소</button></div></dialog>
 </main>
 <main id="read" hidden>
 <style>
@@ -113,8 +93,7 @@ const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElemen
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('st5-'+k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem('st5-'+k,JSON.stringify(v))}catch{}};
 let cur=null,side=get('side','a');
 const name=e=>(e[0]=='a'?'A면 ':'B면 ')+ +e.slice(1)+'화';
-// 이 기기에서 바꾼 아이콘이 먼저, 없으면 icons.js, 그것도 없으면 첫 글자
-const mine=get('icons',{}),pic=s=>s in mine?mine[s]:window.ICONS?.[s];
+const pic=s=>window.ICONS?.[s];
 function avatar(s){const c=CHARS[s]||[s,''],a=el('div','av',c[0][0]);a.setAttribute('aria-hidden','true');if(c[1])a.style.setProperty('--c',c[1]);
  const u=pic(s);if(/^data:image\/(jpeg|png|webp);base64,/.test(u||'')){const i=new Image;i.src=u;i.alt='';a.replaceChildren(i)}return a}
 function fill(e,x){x.t.split('**').forEach((p,i)=>e.append(i%2?el('strong','',p):p));if(x.n)e.append(el('span','nt','역주: '+x.n));const j=el('div','jp',x.jp.replaceAll('**',''));j.lang='ja';e.append(j);return e}
@@ -130,30 +109,7 @@ function render(ep){const log=$('log'),E=LIST.find(x=>x[0]==ep),hd=el('header','
   if(key!=last){const g=el('div','g'+(x.s=='FirstName'?' me':'')),d=el('div');bs=el('div','bs');d.append(el('div','nm',(x.l||(CHARS[x.s]||[x.s])[0])),bs);g.append(avatar(x.s),d);box.append(g);last=key}
   bs.append(fill(el('div','bu '+x.k),x))}
 }
-// 아이콘 관리
-let who,im,z=1,ox=0,oy=0,drag;const cx=$('cv').getContext('2d'),say=t=>$('icomsg').textContent=t;
-function icoView(){$('home').hidden=$('read').hidden=true;$('ico').hidden=false;document.title='아이콘 관리';
- const g=[[],[],[]];for(const [s,n] of Object.entries(COUNT)){const c=CHARS[s]||[s,''];g[c[1]?(pic(s)?1:0):2].push([s,n,c[0]])}
- ['이미지가 없는 캐릭터','이미지가 있는 캐릭터','엑스트라'].forEach((t,i)=>{$('h'+i).textContent=t+' '+g[i].length+'명';$('h'+i).hidden=!g[i].length;
-  $('g'+i).replaceChildren(...g[i].map(([s,n,nm])=>{const b=el('button',s in mine?'new':'');b.append(avatar(s),el('span','',nm),el('small','','대사 '+n+'줄'));b.onclick=()=>edit(s);return b}))})}
-function save(s,u){const old=mine[s];u?mine[s]=u:delete mine[s];try{localStorage.setItem('st5-icons',JSON.stringify(mine));return true}catch{old?mine[s]=old:delete mine[s];say('저장 공간이 부족해 저장하지 못했습니다.');return false}}
-function paint(){cx.fillStyle='#fff';cx.fillRect(0,0,320,320);if(!im)return;const k=320/Math.min(im.width,im.height)*z,w=im.width*k,h=im.height*k;ox=Math.min(0,Math.max(320-w,ox));oy=Math.min(0,Math.max(320-h,oy));cx.drawImage(im,ox,oy,w,h)}
-function use(u,fresh){const i=new Image;i.onload=()=>{im=i;z=1;$('zoom').value=1;const k=320/Math.min(i.width,i.height);ox=(320-i.width*k)/2;oy=0;paint();$('ok').disabled=!fresh;$('zoom').disabled=!fresh;if(!$('crop').open)$('crop').showModal()};i.onerror=()=>say('이 이미지는 열 수 없습니다. PNG나 JPG로 다시 시도해 주세요.');i.src=u}
-function edit(s){who=s;im=null;$('cname').textContent=(CHARS[s]||[s])[0];$('undo').hidden=!(s in mine);pic(s)?use(pic(s),false):$('pick').click()}
-$('pick').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)use(URL.createObjectURL(f),true)};
-$('again').onclick=()=>$('pick').click();$('no').onclick=()=>$('crop').close();
-$('undo').onclick=()=>{save(who,null);$('crop').close();icoView()};
-$('ok').onclick=()=>{const c=el('canvas');c.width=c.height=256;c.getContext('2d').drawImage($('cv'),0,0,256,256);if(save(who,c.toDataURL('image/jpeg',.88)))say($('cname').textContent+' 아이콘을 저장했습니다.');$('crop').close();icoView()};
-$('zoom').oninput=e=>{const n=+e.target.value;ox=160-(160-ox)*n/z;oy=160-(160-oy)*n/z;z=n;paint()};
-$('cv').onpointerdown=e=>{if($('zoom').disabled)return;drag=[e.clientX,e.clientY];$('cv').setPointerCapture(e.pointerId)};
-$('cv').onpointermove=e=>{if(!drag)return;const k=320/$('cv').clientWidth;ox+=(e.clientX-drag[0])*k;oy+=(e.clientY-drag[1])*k;drag=[e.clientX,e.clientY];paint()};
-$('cv').onpointerup=$('cv').onpointercancel=()=>drag=null;
-const pack=async t=>{const iv=crypto.getRandomValues(new Uint8Array(12));return['icons.bin',new Blob([iv,await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:u8('icons.bin')},key,u8(t))])]},unpack=async f=>{if(f.name.endsWith('.json'))return JSON.parse(await f.text());const b=new Uint8Array(await f.arrayBuffer());return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:u8('icons.bin')},key,b.slice(12))))};
-$('exp').onclick=async()=>{try{const [n,b]=await pack(JSON.stringify({...window.ICONS,...mine}));
-  if(window.claude?.use){const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:n,data:b})}else{const a=el('a');a.href=URL.createObjectURL(b);a.download=n;a.click()}say(n+' 파일을 내보냈습니다.')}catch{say('내보내지 못했습니다.')}};
-$('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=await unpack(f);let n=0;for(const [s,u] of Object.entries(o))if(/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(u)&&u!==window.ICONS?.[s]&&Object.hasOwn(CHARS,s)){if(!save(s,u))return;n++}icoView();say('아이콘 '+n+'개를 불러왔습니다.')}catch{say('이 파일은 읽을 수 없습니다.')}};
-$('toico').onclick=()=>location.hash='icons';$('icoback').onclick=()=>location.hash='list';
-function home(){$('ico').hidden=true;$('mt').textContent=META.title;$('msub').textContent=META.sub;$('mi').textContent=META.intro;document.title=META.title;$('read').hidden=true;$('home').hidden=false;cur=null;
+function home(){$('mt').textContent=META.title;$('msub').textContent=META.sub;$('mi').textContent=META.intro;document.title=META.title;$('read').hidden=true;$('home').hidden=false;cur=null;
  const l=LIST.filter(e=>e[0][0]==side);$('side').textContent=side.toUpperCase();$('tape').classList.toggle('b',side=='b');
  $('sideinfo').textContent='1화부터 20화, 번역 완료 '+l.filter(e=>e[2]).length+'화';
  for(const s of 'ab')$('tab-'+s).setAttribute('aria-selected',s==side);
@@ -172,12 +128,12 @@ $('f').onsubmit=async v=>{v.preventDefault();$('go').disabled=true;$('msg').text
  $('go').disabled=false};
 async function pics(e){const q=[...document.querySelectorAll('#log .pic img')];if(!q.length)return;try{await load('st-'+e)}catch{return}for(const i of q)i.src=window.STILLS?.[i.dataset.a]||''}
 async function open(e){try{await load(e)}catch{location.hash='';return}
- side=e[0];set('side',side);$('home').hidden=$('ico').hidden=true;$('read').hidden=false;$('ttl').textContent=name(e);document.title=name(e)+' '+LIST.find(x=>x[0]==e)[3];render(e);pics(e);
+ side=e[0];set('side',side);$('home').hidden=true;$('read').hidden=false;$('ttl').textContent=name(e);document.title=name(e)+' '+LIST.find(x=>x[0]==e)[3];render(e);pics(e);
  const i=LIST.findIndex(x=>x[0]==e);for(const [b,j] of [['prev',i-1],['next',i+1]]){const t=LIST[j];$(b).disabled=!t?.[2];$(b).onclick=()=>location.hash=t[0]}
  const p=get('pos-'+e,0);scrollTo(0,p>.97?0:p*(document.documentElement.scrollHeight-innerHeight));cur=e;bar()}
 function bar(){if(!cur)return;const h=document.documentElement.scrollHeight-innerHeight,p=h>0?Math.min(1,Math.max(0,scrollY/h)):1;$('prog').style.width=p*100+'%';return p}
 let tm;addEventListener('scroll',()=>{const p=bar(),e=cur;clearTimeout(tm);if(e)tm=setTimeout(()=>e==cur&&set('pos-'+e,p),200)},{passive:true});
-function route(){const h=location.hash.slice(1);cur=null;if(h=='icons'){icoView();scrollTo(0,0);return}LIST.some(x=>x[0]==h&&x[2])?open(h):home()}
+function route(){const h=location.hash.slice(1);cur=null;LIST.some(x=>x[0]==h&&x[2])?open(h):home()}
 function orig(v){document.body.classList.toggle('orig',v);$('orig').setAttribute('aria-pressed',v);set('orig',v)}
 $('orig').onclick=()=>{const a=[...document.querySelectorAll('#log .bu,#log .narr,#log figcaption')].find(e=>e.getBoundingClientRect().bottom>60),y=a?.getBoundingClientRect().top;orig(!document.body.classList.contains('orig'));if(a)scrollBy(0,a.getBoundingClientRect().top-y)};
 $('back').onclick=()=>location.hash='list';$('top').onclick=()=>scrollTo(0,0);

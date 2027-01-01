@@ -101,7 +101,7 @@ const chOf=e=>e.length>3?e[0]:'5',sdOf=e=>e.at(-3),no=e=>+e.slice(-2),can=x=>x&&
 const name=e=>(sdOf(e)=='a'?'A면 ':'B면 ')+no(e)+'화';
 const pic=s=>window.ICONS?.[s];
 function avatar(s,l){const c=CHARS[s]||[s,''],a=el('div','av',l=='???'?'?':c[0][0]);a.setAttribute('aria-hidden','true');if(c[1]&&l!='???')a.style.setProperty('--c',c[1]);
- const u=pic(s);if(/^data:image\/(jpeg|png|webp);base64,/.test(u||'')){const i=new Image;i.src=u;i.alt='';a.replaceChildren(i)}return a}
+ const u=l=='???'?'':pic(s);if(/^data:image\/(jpeg|png|webp);base64,/.test(u||'')){const i=new Image;i.src=u;i.alt='';a.replaceChildren(i)}return a}
 function fill(e,x){x.t.split('**').forEach((p,i)=>e.append(i%2?el('strong','',p):p));if(x.n)e.append(el('span','nt','역주: '+x.n));const j=el('div','jp',x.jp.replaceAll('**',''));j.lang='ja';e.append(j);return e}
 function render(ep){const log=$('log'),E=LIST.find(x=>x[0]==ep),hd=el('header','ep');log.replaceChildren();const ho=el('div','jp',E[4]);ho.lang='ja';hd.append(el('p','',META[chOf(ep)].title+' '+name(ep)),el('h1','',E[3]),ho);log.append(hd);let box=log,last='',bs;
  for(const x of EP[ep]){

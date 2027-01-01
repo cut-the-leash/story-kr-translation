@@ -123,7 +123,7 @@ function render(ep){const log=$('log'),E=LIST.find(x=>x[0]==ep),hd=el('header','
   if(x.k=='still'||x.k=='movie'){box.append(el('div','still',x.k=='movie'?'영상 재생':'일러스트 '+x.c+'장'));last='';continue}
   if(x.k=='narr'){box.append(fill(el('div','narr'),x));last='';continue}
   const key=x.s+(x.l||'');
-  if(key!=last){const g=el('div','g'+(x.s=='FirstName'?' me':'')),d=el('div');bs=el('div','bs');d.append(el('div','nm',x.l||(CHARS[x.s]||[x.s])[0]),bs);g.append(avatar(x.s),d);box.append(g);last=key}
+  if(key!=last){const g=el('div','g'+(x.s=='FirstName'?' me':'')),d=el('div');bs=el('div','bs');d.append(el('div','nm',(x.l||(CHARS[x.s]||[x.s])[0])+(x.g?' (추정)':'')),bs);g.append(avatar(x.s),d);box.append(g);last=key}
   bs.append(fill(el('div','bu '+x.k),x))}
 }
 // 아이콘 관리

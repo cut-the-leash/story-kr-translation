@@ -94,8 +94,9 @@ button,a.btn{font:inherit;color:inherit;background:none;border:0;cursor:pointer;
 .narr{text-align:center;max-width:30em;margin:22px auto;text-wrap:balance}
 .place{display:flex;align-items:center;gap:12px;margin:44px 0 24px;font:21px/1.2 "Do Hyeon",sans-serif}.place::after{content:"";flex:1;height:2px;background:var(--ink)}
 .fade{width:64px;height:2px;background:var(--line);margin:40px auto}
-.still{text-align:center;color:var(--soft);font-size:14px;margin:24px 0;border:1.5px dashed var(--line);border-radius:12px;padding:14px}
-.pic{display:block;width:100%;height:auto;margin:28px 0;border-radius:12px;background:var(--bub)}
+.pic{margin:28px 0}.pic img{display:block;width:100%;height:auto;border-radius:12px;background:var(--bub)}
+.obj>div{background:#8b8f97;border-radius:12px;padding:16px;display:grid;place-items:center}.obj img{width:auto;max-width:100%;max-height:220px;background:none;border-radius:0}
+.obj+.obj{margin-top:-8px}.pic figcaption{font-size:14px;line-height:1.55;color:var(--soft);padding:8px 4px 0}
 .flash{--bub:light-dark(#fffefc,#302f2c);background:light-dark(#f2ede1,#211f1b);margin:36px -14px;padding:6px 14px}.flash>p{margin:10px 0 0;font-family:"Do Hyeon",sans-serif;font-size:20px}
 section.chat{border:2px solid var(--line);border-radius:20px;padding:4px 14px;margin:24px 0}
 nav{display:grid;grid-template-columns:1fr 1fr 1fr;max-width:680px;margin:auto;padding:0 14px 48px}nav button{border-top:2px solid var(--ink)}nav button:disabled{opacity:.35;cursor:default}
@@ -121,7 +122,7 @@ function render(ep){const log=$('log'),E=LIST.find(x=>x[0]==ep),hd=el('header','
    if(x.k=='flash'){box=el('section','flash');box.append(el('p','','회상'));log.append(box)}else box.append(el('div',x.k,x.t));continue}
   if(x.k=='phone_on'){box=el('section','chat');log.append(box);last='';continue}
   if(x.k=='phone_off'){box=log;last='';continue}
-  if(x.k=='still'||x.k=='movie'){if(x.a){const i=new Image(x.w,x.h);i.className='pic';i.alt='스틸컷 '+x.id;i.dataset.a=x.a;box.append(i)}else box.append(el('div','still',(x.k=='movie'?'영상 ':'스틸컷 ')+x.id));last='';continue}
+  if(x.k=='still'){const f=el('figure','pic'+(x.o?' obj':'')),i=new Image(x.w,x.h);i.alt=x.t||'스틸컷';i.dataset.a=x.a;const w=el('div');w.append(i);f.append(w);if(x.t)f.append(fill(el('figcaption'),x));box.append(f);last='';continue}
   if(x.k=='narr'){box.append(fill(el('div','narr'),x));last='';continue}
   const key=x.s+(x.l||'');
   if(key!=last){const g=el('div','g'+(x.s=='FirstName'?' me':'')),d=el('div');bs=el('div','bs');d.append(el('div','nm',(x.l||(CHARS[x.s]||[x.s])[0])+(x.g?' (추정)':'')),bs);g.append(avatar(x.s),d);box.append(g);last=key}
@@ -167,7 +168,7 @@ $('f').onsubmit=async v=>{v.preventDefault();$('go').disabled=true;$('msg').text
   const raw=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex('c112862073e4ae566ed306848623070e'),iterations:600000},b,256));
   await start(raw);set('key',[...raw])}catch(e){$('msg').textContent=e.name=='OperationError'?'암호가 맞지 않습니다.':'파일을 불러오지 못했습니다. 연결을 확인해 주세요.'}
  $('go').disabled=false};
-async function pics(e){const q=[...document.querySelectorAll('#log .pic')];if(!q.length)return;try{await load('st-'+e)}catch{return}for(const i of q)i.src=window.STILLS?.[i.dataset.a]||''}
+async function pics(e){const q=[...document.querySelectorAll('#log .pic img')];if(!q.length)return;try{await load('st-'+e)}catch{return}for(const i of q)i.src=window.STILLS?.[i.dataset.a]||''}
 async function open(e){try{await load(e)}catch{location.hash='';return}
  side=e[0];set('side',side);$('home').hidden=$('ico').hidden=true;$('read').hidden=false;$('ttl').textContent=name(e);document.title=name(e)+' '+LIST.find(x=>x[0]==e)[3];render(e);pics(e);
  const i=LIST.findIndex(x=>x[0]==e);for(const [b,j] of [['prev',i-1],['next',i+1]]){const t=LIST[j];$(b).disabled=!t?.[2];$(b).onclick=()=>location.hash=t[0]}
@@ -176,7 +177,7 @@ function bar(){if(!cur)return;const h=document.documentElement.scrollHeight-inne
 let tm;addEventListener('scroll',()=>{const p=bar(),e=cur;clearTimeout(tm);if(e)tm=setTimeout(()=>e==cur&&set('pos-'+e,p),200)},{passive:true});
 function route(){const h=location.hash.slice(1);cur=null;if(h=='icons'){icoView();scrollTo(0,0);return}LIST.some(x=>x[0]==h&&x[2])?open(h):home()}
 function orig(v){document.body.classList.toggle('orig',v);$('orig').setAttribute('aria-pressed',v);set('orig',v)}
-$('orig').onclick=()=>{const a=[...document.querySelectorAll('#log .bu,#log .narr')].find(e=>e.getBoundingClientRect().bottom>60),y=a?.getBoundingClientRect().top;orig(!document.body.classList.contains('orig'));if(a)scrollBy(0,a.getBoundingClientRect().top-y)};
+$('orig').onclick=()=>{const a=[...document.querySelectorAll('#log .bu,#log .narr,#log figcaption')].find(e=>e.getBoundingClientRect().bottom>60),y=a?.getBoundingClientRect().top;orig(!document.body.classList.contains('orig'));if(a)scrollBy(0,a.getBoundingClientRect().top-y)};
 $('back').onclick=()=>location.hash='list';$('top').onclick=()=>scrollTo(0,0);
 for(const s of 'ab')$('tab-'+s).onclick=()=>{side=s;set('side',s);home()};
 {const s=get('key',null);if(s)start(new Uint8Array(s)).catch(()=>{$('gate').hidden=false});else $('gate').hidden=false}
